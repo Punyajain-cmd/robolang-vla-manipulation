@@ -6,6 +6,8 @@ On 1 January 2027, Punya put training on hold and confirmed **SO-101 ACT v4** as
 - **v5:** not adopted. Both v5 models scored well below v4.
 - **Availability:** This repository documents the SO-101 results only. The SO-101 training and evaluation code, checkpoints and datasets are not included here.
 - **Links:** [RoboLang on GitHub](https://github.com/Punyajain-cmd/robolang-vla-manipulation) · [RoboLang Embodied WAM v2 on Hugging Face](https://huggingface.co/punyajain/robolang-embodied-wam-general) (a separate generalist model, not the SO-101 ACT policy) · [Website](https://punya-personal-site.vercel.app/)
+- **v4 model:** [SO-101 ACT v4 policy on Hugging Face](https://huggingface.co/punyajain/so101-act-v4-sim-pick-place)
+- **v4 dataset:** [SO-101 sim pick-and-place v4 dataset on Hugging Face](https://huggingface.co/datasets/punyajain/so101_sim_pick_place_v4) (180 sim episodes, 109,071 frames, LeRobot v3.0)
 
 ## Simulation results
 

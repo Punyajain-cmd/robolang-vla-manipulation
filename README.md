@@ -32,6 +32,9 @@ The v5 retrain, which finished on 29 December 2026, was not adopted. At 20 execu
 
 Training is on hold. Any future run will start from v4 and change one thing at a time. See [SO-101 ACT status](docs/SO101_ACT_STATUS.md) for all results. This repository currently includes the SO-101 documentation only; the SO-101 ACT code and checkpoints are not included. These ACT policies are separate from the published [Embodied WAM v2 model](https://huggingface.co/punyajain/robolang-embodied-wam-general).
 
+- **v4 model:** [SO-101 ACT v4 policy on Hugging Face](https://huggingface.co/punyajain/so101-act-v4-sim-pick-place)
+- **v4 dataset:** [SO-101 sim pick-and-place v4 dataset on Hugging Face](https://huggingface.co/datasets/punyajain/so101_sim_pick_place_v4) (180 sim episodes, 109,071 frames, LeRobot v3.0)
+
 ---
 
 ## What's New: Embodied WAM VLA
