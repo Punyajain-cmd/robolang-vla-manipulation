@@ -1,11 +1,21 @@
 # RoboLang — Project Status (living document)
 
-**Last updated:** 2026-09-30 morning (Asia/Calcutta)
-**Repo path (this machine):** Unlocking-Intelligence-for-Robotics-main (nested)  
-**GitHub:** https://github.com/Punyajain-cmd/Unlocking-Intelligence-for-Robotics  
+**Last updated:** 2027-01-01 (Asia/Calcutta)
+**Repo path:** robolang-vla-manipulation (repository root)  
+**GitHub:** https://github.com/Punyajain-cmd/robolang-vla-manipulation  
+**Hugging Face (Embodied WAM v2):** https://huggingface.co/punyajain/robolang-embodied-wam-general  
+**Website:** https://punya-personal-site.vercel.app/
 **Owner intent:** modular VLA/WAM that deploys on a robot PC, discovers systems, self-calibrates, and generalises control across many robots.
 
 > Maintainers: update this file whenever a phase ships, a gap closes, or a smoke result changes. Prefer short dated bullets under Changelog; keep Package map and Gaps accurate.
+
+---
+
+## Current SO-101 ACT status
+
+As of 1 January 2027, **v4 at 20 executed steps is the working SO-101 simulation policy**, with 6/64 successes (narrow 3/20, wide 3/22, extra-wide 0/22). v5 was not adopted: 0/64 for chunk 30 and 1/64 for the chunk-40 control at 20 executed steps. Training is on hold. The next run, when approved, will warm-start from v4 and change one thing at a time. Details: [docs/SO101_ACT_STATUS.md](docs/SO101_ACT_STATUS.md).
+
+The preferred checkpoints listed below apply to the main Embodied WAM stack and are unchanged.
 
 ---
 
@@ -26,6 +36,7 @@
 | Multimodal ingest | preprocess/, scripts/mm_ingest_demo.py | Shipping |
 | EpiDebug live drop | preprocess/live_drop.py, deploy/epidebug_inbox/ | Shipping (scene_kf_* only; camera_source required) |
 | Generalize train | scripts/run_generalize_train.py, --generalize | Shipping (CPU/HF stream; champion_general ckpt) |
+| SO-101 ACT (simulation) | docs/SO101_ACT_STATUS.md | v4 working; training on hold; documentation only in this repo |
 
 **Preferred checkpoint (CPU laptop):** checkpoints/champion_laptop/embodied_champion_best.pt  
 **Fallback:** checkpoints/champion/embodied_champion_best.pt  
@@ -66,6 +77,10 @@ Python **3.10** venv is required on this laptop (system default may be newer).
 ---
 
 ## Changelog
+
+### 2027-01-01 — SO-101 status and links
+- Documented SO-101 ACT v3, v4 and v5 results and the v5 diagnosis in [docs/SO101_ACT_STATUS.md](docs/SO101_ACT_STATUS.md). v4 remains the working policy; training is on hold.
+- Updated repository links and added the Hugging Face Embodied WAM v2 model and the author's website.
 
 ### 2026-09-30 — Weekday status refresh
 - Re-ran `scripts/verify_package.py`: **28 ok / 0 fail** (imports, 5 robot presets, champion_laptop ckpt, modularity 5/5, docs).

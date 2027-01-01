@@ -2,6 +2,8 @@
 
 A modular **Vision-Language-Action (VLA) + World-Action Model (WAM)** stack for robotic manipulation — designed for **full local deployment** on any robot with **real-time multimodal sensing** (camera, lidar, tactile, thermal, proprio).
 
+[Project status](PROJECT_STATUS.md) · [SO-101 ACT results](docs/SO101_ACT_STATUS.md) · [Embodied WAM v2 on Hugging Face](https://huggingface.co/punyajain/robolang-embodied-wam-general) · [Author website](https://punya-personal-site.vercel.app/)
+
 ---
 
 ## Package status & quick verify
@@ -22,6 +24,16 @@ Modular on-robot boot: discover → analyze → calibrate → control. Same chec
 ROS 2 (after *you* install WSL Ubuntu): `scripts/setup_ros2_wsl.ps1` or run `scripts/setup_ros2_wsl.sh` inside WSL.
 
 ---
+## Current SO-101 status (1 January 2027)
+
+**SO-101 ACT v4 is the working policy**, executed at 20 steps per chunk. In simulated pick-and-place it succeeded in **6/64** trials: narrow 3/20, wide 3/22, extra-wide 0/22. v3 also succeeded in 6/64 (narrow 5/20, wide 1/22, extra-wide 0/22).
+
+The v5 retrain, which finished on 29 December 2026, was not adopted. At 20 executed steps it succeeded in 0/64 trials (chunk size 30), and its chunk-40 control in 1/64. The most likely cause is that v5 trained from scratch instead of starting from the previous policy; oversampling recovery and near-grasp frames was a likely secondary cause. No implementation bug was found.
+
+Training is on hold. Any future run will start from v4 and change one thing at a time. See [SO-101 ACT status](docs/SO101_ACT_STATUS.md) for all results. This repository currently includes the SO-101 documentation only; the SO-101 ACT code and checkpoints are not included. These ACT policies are separate from the published [Embodied WAM v2 model](https://huggingface.co/punyajain/robolang-embodied-wam-general).
+
+---
+
 ## What's New: Embodied WAM VLA
 
 The upgraded `EmbodiedWAMVLA` integrates best practices from leading open-source and research systems:
@@ -137,8 +149,8 @@ python inference.py --edge --robot ur5 --command "Pick up the red cube."
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-org/robotic_nlp_manipulation.git
-cd robotic_nlp_manipulation
+git clone https://github.com/Punyajain-cmd/robolang-vla-manipulation.git
+cd robolang-vla-manipulation
 
 # Create virtual environment
 python -m venv venv
@@ -180,7 +192,7 @@ python evaluation/evaluate.py --split test --num_episodes 100
 ## Project Structure
 
 ```
-robotic_nlp_manipulation/
+robolang-vla-manipulation/
 ├── config.py                  # Global configuration & hyperparameters
 ├── pipeline.py                # End-to-end pipeline orchestrator
 ├── demo.py                    # 5+ command demonstration script
@@ -249,7 +261,7 @@ If you use this work, please cite:
 @software{robolang2025,
   title={RoboLang: Natural Language Guided Robotic Manipulation},
   year={2025},
-  url={https://github.com/your-org/robotic_nlp_manipulation}
+  url={https://github.com/Punyajain-cmd/robolang-vla-manipulation}
 }
 ```
 

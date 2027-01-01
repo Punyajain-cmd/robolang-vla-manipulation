@@ -3,7 +3,7 @@
 ## Build (Linux, ROS 2 Humble)
 
 ```bash
-cd /path/to/Unlocking-Intelligence-for-Robotics-main/ros2
+cd /path/to/robolang-vla-manipulation/ros2
 colcon build --packages-select robolang_ros2
 source install/setup.bash
 ```
